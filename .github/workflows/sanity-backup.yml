@@ -1,0 +1,41 @@
+# Nightly copy of all Sanity content (articles, spotlights, reports, drafts,
+# images and PDFs). Sanity's Free plan keeps only 3 days of history, so this
+# is how anything older is recovered. Each copy is kept for 90 days.
+# How to restore: see "Restoring from the nightly backup" in docs/publishing-guide.md.
+name: Sanity nightly backup
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # 02:00 UTC = 03:00 in Lagos
+  workflow_dispatch: # "Run workflow" button for a backup on demand
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Export the production dataset
+        env:
+          # Read-only (Viewer) Sanity token, stored as a repository secret.
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_BACKUP_TOKEN }}
+          NEXT_PUBLIC_SANITY_PROJECT_ID: gm00mkbr
+          NEXT_PUBLIC_SANITY_DATASET: production
+        run: |
+          echo "FILE=sanity-backup-$(date -u +%F).tar.gz" >> "$GITHUB_ENV"
+          npx sanity dataset export production "sanity-backup-$(date -u +%F).tar.gz"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.FILE }}
+          path: ${{ env.FILE }}
+          retention-days: 90
+          compression-level: 0 # already compressed
+          if-no-files-found: error
