@@ -43,7 +43,7 @@ Edit the item, then go through **Send for review → Approve → Publish** again
 2. Pick the version you want and click **Restore**. That becomes a new draft.
 3. **Send for review → Approve → Publish.**
 
-**Limit on the Free plan:** history only goes back **3 days**. For anything older, ask Engineering.
+**Limit on the Free plan:** history only goes back **3 days**. For anything older, ask Engineering: there is a nightly backup going back 90 days (see the end of this guide).
 
 ## Taking something down
 
@@ -79,6 +79,22 @@ Design Lever is on Sanity's **Free** plan. Nothing here costs money.
 | 250k API requests / 1M CDN requests a month | The site uses a small fraction. If it ever runs out, Sanity pauses instead of charging |
 
 Features like comments, tasks and scheduled publishing are **not** on the Free plan, so don't rely on them.
+
+## Restoring from the nightly backup (Engineering)
+
+Every night at 03:00 Lagos time, GitHub saves a full copy of the Sanity content (all items, drafts, images and PDFs). Each copy is kept for 90 days.
+
+1. GitHub → **Actions** → **Sanity nightly backup**. Open the run from the night *before* the mistake and download the `sanity-backup-YYYY-MM-DD.tar.gz` file under *Artifacts*. GitHub delivers it inside a .zip, so unzip it first.
+2. Run `npx sanity login` in the website repo.
+3. To put back only things that were deleted, leaving everything else as it is:
+   `npx sanity dataset import sanity-backup-YYYY-MM-DD.tar.gz production --missing`
+4. To return everything to how it was that night, which overwrites anything changed since:
+   `npx sanity dataset import sanity-backup-YYYY-MM-DD.tar.gz production --replace`
+5. Restored items go live straight away. Tell the editors what was restored.
+
+For a backup on demand (for example before a big change): Actions → Sanity nightly backup → **Run workflow**.
+
+The repository is public, so anyone with a GitHub account can download these copies, including unpublished drafts. Don't keep anything confidential in the Studio.
 
 ## Who to ask
 
