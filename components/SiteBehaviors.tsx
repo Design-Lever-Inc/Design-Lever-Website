@@ -9,7 +9,6 @@ import { useEffect } from "react";
  *  - Faculty filter pills: [data-fcat] pills set data-filter on #dl-facwrap.
  *  - Bench: [data-bcat] filter pills, [data-exec] roster -> profile view,
  *    .dl-back returns to roster.
- *  - Contact: #dl-send opens the external form.
  */
 export function SiteBehaviors() {
   useEffect(() => {
@@ -64,12 +63,6 @@ export function SiteBehaviors() {
           window.scrollTo({ top: 0 });
           return;
         }
-      }
-
-      // contact page: external form
-      if (target.closest("#dl-send")) {
-        e.preventDefault();
-        window.open("https://tally.so/r/GENERAL", "_blank", "noopener");
       }
     };
 

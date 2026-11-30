@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ArrowIcon } from "@/components/ArrowIcon";
+import { ContactForm } from "@/components/ContactForm";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Contact", description: "We reply same-day, Lagos time." };
@@ -64,42 +65,7 @@ export default function PageContact() {
               </div>
             </div>
             <div>
-              <div id="dl-cform" style={{background:"#FDFBF0",padding:"40px",display:"flex",flexDirection:"column",gap:"22px"}}>
-                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"22px"}}>
-                  <div>
-                    <label style={{display:"block",font:"400 11px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.55)",letterSpacing:".12em",textTransform:"uppercase",margin:"0 0 8px"}}>Name</label>
-                    <input id="dl-cname" type="text" style={{width:"100%",boxSizing:"border-box",font:"400 16px 'Roboto Flex',sans-serif",color:"#44063B",background:"transparent",border:"1px solid rgba(68,6,59,.35)",padding:"15px 16px",outline:"none"}} />
-                  </div>
-                  <div>
-                    <label style={{display:"block",font:"400 11px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.55)",letterSpacing:".12em",textTransform:"uppercase",margin:"0 0 8px"}}>Email</label>
-                    <input id="dl-cmail" type="email" style={{width:"100%",boxSizing:"border-box",font:"400 16px 'Roboto Flex',sans-serif",color:"#44063B",background:"transparent",border:"1px solid rgba(68,6,59,.35)",padding:"15px 16px",outline:"none"}} />
-                  </div>
-                </div>
-                <div>
-                  <label style={{display:"block",font:"400 11px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.55)",letterSpacing:".12em",textTransform:"uppercase",margin:"0 0 8px"}}>Topic</label>
-                  <select id="dl-ctopic" defaultValue="" style={{width:"100%",boxSizing:"border-box",font:"400 16px 'Roboto Flex',sans-serif",color:"#44063B",background:"transparent",border:"1px solid rgba(68,6,59,.35)",padding:"15px 16px",outline:"none"}}>
-                    <option value="" disabled>Select a topic</option>
-                    <option>Partnerships</option>
-                    <option>Research</option>
-                    <option>General enquiry</option>
-                    <option>Community</option>
-                    <option>Careers</option>
-                    <option>Something else</option>
-                  </select>
-                </div>
-                <div>
-                  <label style={{display:"block",font:"400 11px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.55)",letterSpacing:".12em",textTransform:"uppercase",margin:"0 0 8px"}}>Message</label>
-                  <textarea id="dl-cmsg" rows={5} style={{width:"100%",boxSizing:"border-box",font:"400 16px 'Roboto Flex',sans-serif",color:"#44063B",background:"transparent",border:"1px solid rgba(68,6,59,.35)",padding:"15px 16px",outline:"none"}}></textarea>
-                </div>
-                <div style={{display:"flex",alignItems:"center",gap:"18px"}}>
-                  <button id="dl-send" style={{display:"inline-flex",alignItems:"center",gap:"10px",font:"400 12px 'Spline Sans Mono',monospace",color:"#44063B",background:"#FF7D44",padding:"16px 28px",border:"0",cursor:"pointer",letterSpacing:".05em",textTransform:"uppercase"}}>Send <ArrowIcon direction="right" /></button>
-                  <span id="dl-cnote" style={{font:"400 12px 'Spline Sans Mono',monospace",color:"#FF7D44"}}></span>
-                </div>
-              </div>
-              <div id="dl-csent" style={{display:"none",background:"#FDFBF0",padding:"60px 40px",textAlign:"center"}}>
-                <div style={{font:"400 24px 'Faculty Glyphic',serif",color:"#44063B",marginBottom:"12px"}}>Received.</div>
-                <p style={{font:"400 16px/1.6 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.66)",margin:"0"}}>We reply same-day, Lagos time.</p>
-              </div>
+              <ContactForm />
             </div>
           </div>
         </div>

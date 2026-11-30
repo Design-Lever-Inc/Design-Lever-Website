@@ -7,14 +7,14 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ImageSlot } from "@/components/ImageSlot";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { PersonRevealCard } from "@/components/PersonRevealCard";
+import { useLeadForm } from "@/components/LeadForm";
+import { CADENCES, FOCUS_AREAS } from "@/lib/leads";
 
 const EMPTY_FORM = {
   company: "", name: "", email: "", need: "", cadence: "2 days/wk", timeline: "",
   title: "", years: "", url: "", availability: "2 days/wk", focus: [] as string[],
 };
 
-const CADENCES = ["1 day/wk", "2 days/wk", "Advisory", "Interim"];
-const FOCUS_AREAS = ["Design ops", "Org design", "Product", "Craft", "0→1 teams", "Research"];
 
 const segStyle = (active: boolean): CSSProperties => ({
   flex: 1,
@@ -40,16 +40,22 @@ export default function PageTalentHub() {
   const [kind, setKind] = useState<"brief" | "join" | null>(null);
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
+  const brief = useLeadForm("brief");
+  const bench = useLeadForm("bench");
 
   const openBrief = (e?: { preventDefault?: () => void }) => {
     e?.preventDefault?.();
     setKind("brief");
     setSent(false);
+    brief.reset();
+    bench.reset();
   };
   const openJoin = (e?: { preventDefault?: () => void }) => {
     e?.preventDefault?.();
     setKind("join");
     setSent(false);
+    brief.reset();
+    bench.reset();
   };
   const closeForm = () => setKind(null);
   const stop = (e: React.MouseEvent) => e.stopPropagation();
@@ -72,7 +78,20 @@ export default function PageTalentHub() {
       ...f,
       focus: f.focus.includes(v) ? f.focus.filter((x) => x !== v) : [...f.focus, v],
     }));
-  const submitForm = () => setSent(true);
+  const submitBrief = async () => {
+    const ok = await brief.submit({
+      company: form.company, fullname: form.name, email: form.email,
+      dl_brief_need: form.need, dl_brief_cadence: form.cadence, dl_brief_timeline: form.timeline,
+    });
+    if (ok) { setSent(true); setForm(EMPTY_FORM); }
+  };
+  const submitJoin = async () => {
+    const ok = await bench.submit({
+      fullname: form.name, email: form.email, jobtitle: form.title, dl_bench_years: form.years,
+      dl_bench_focus: form.focus, dl_portfolio_url: form.url, dl_bench_availability: form.availability,
+    });
+    if (ok) { setSent(true); setForm(EMPTY_FORM); }
+  };
 
   const cadenceBtns = CADENCES.map((v) => ({ v, on: setSeg("cadence", v), style: segStyle(form.cadence === v) }));
   const availBtns = CADENCES.map((v) => ({ v, on: setSeg("availability", v), style: segStyle(form.availability === v) }));
@@ -444,7 +463,8 @@ export default function PageTalentHub() {
                     <option>Just exploring</option>
                   </select>
                 </div>
-                <div className="dl-btn dl-seg hov-plum-mid" onClick={submitForm} style={{marginTop:"30px",textAlign:"center",font:"400 12px 'Spline Sans Mono',monospace",color:"#FDFBF0",background:"#44063B",padding:"17px",letterSpacing:".05em",textTransform:"uppercase"}}>Send the brief <ArrowIcon direction="right" /></div>
+                {brief.extras}
+                <div className="dl-btn dl-seg hov-plum-mid" onClick={submitBrief} style={{marginTop:"30px",textAlign:"center",font:"400 12px 'Spline Sans Mono',monospace",color:"#FDFBF0",background:"#44063B",padding:"17px",letterSpacing:".05em",textTransform:"uppercase"}}>Send the brief <ArrowIcon direction="right" /></div>
                 <p style={{font:"400 12px/1.5 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.45)",textAlign:"center",margin:"16px 0 0"}}>Matched shortlist in ~2 weeks · one 20% placement fee, company-side only</p>
               </div>
               </>
@@ -499,7 +519,8 @@ export default function PageTalentHub() {
                     ))}
                   </div>
                 </div>
-                <div className="dl-btn dl-seg hov-plum-mid" onClick={submitForm} style={{marginTop:"30px",textAlign:"center",font:"400 12px 'Spline Sans Mono',monospace",color:"#FDFBF0",background:"#44063B",padding:"17px",letterSpacing:".05em",textTransform:"uppercase"}}>Apply to the bench <ArrowIcon direction="right" /></div>
+                {bench.extras}
+                <div className="dl-btn dl-seg hov-plum-mid" onClick={submitJoin} style={{marginTop:"30px",textAlign:"center",font:"400 12px 'Spline Sans Mono',monospace",color:"#FDFBF0",background:"#44063B",padding:"17px",letterSpacing:".05em",textTransform:"uppercase"}}>Apply to the bench <ArrowIcon direction="right" /></div>
                 <p style={{font:"400 12px/1.5 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.45)",textAlign:"center",margin:"16px 0 0"}}>Director-level and above · you're never contracted to Design Lever</p>
               </div>
               </>

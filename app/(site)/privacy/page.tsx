@@ -12,7 +12,7 @@ export default function PagePrivacy() {
   return (
     <LegalLayout
       title="Privacy policy."
-      updated="27 November 2026"
+      updated="30 November 2026"
       intro="This policy explains what personal data Design Lever Inc. collects when you use designleverinc.com, why we collect it, and the choices and rights you have over it."
     >
       <h2>Who we are</h2>
@@ -55,6 +55,10 @@ export default function PagePrivacy() {
         <li>To provide the diagnostic and remember your inputs on your device.</li>
         <li>To operate, secure, and improve the website.</li>
         <li>To send you information you have asked for, or that is necessary to a service you have requested.</li>
+        <li>
+          If you tick the updates box on one of our forms, to send you occasional news about our research, events and
+          programmes. Every email has an unsubscribe link, and you can withdraw consent at any time.
+        </li>
       </ul>
       <p>
         We do not sell your personal data, and we do not use it for advertising. We will only use it for the purposes
@@ -72,8 +76,9 @@ export default function PagePrivacy() {
       <h2>Who we share it with</h2>
       <p>
         We share personal data only with service providers who help us operate, such as our website host, our
-        analytics provider (PostHog), and the scheduling and form tools we use to arrange calls and receive enquiries. These providers act on our
-        instructions. We may also disclose information where we are legally required to do so.
+        analytics provider (PostHog), our customer database (HubSpot, EU-hosted), where the details you send through
+        our forms are stored, and the scheduling and form tools we use to arrange calls and receive applications. These
+        providers act on our instructions. We may also disclose information where we are legally required to do so.
       </p>
 
       <h2>How long we keep it</h2>
