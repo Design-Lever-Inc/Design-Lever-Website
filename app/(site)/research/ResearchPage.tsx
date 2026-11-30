@@ -8,6 +8,7 @@ import { ArrowIcon } from "@/components/ArrowIcon";
 import { imageUrl } from "@/sanity/lib/image";
 import { postPath } from "@/sanity/lib/paths";
 import type { PostCard, Report } from "@/sanity/lib/queries";
+import { useLeadForm } from "@/components/LeadForm";
 
 const EMPTY_FORM = { name: "", email: "", topic: "Take the practitioner survey", message: "" };
 
@@ -21,6 +22,18 @@ const STAGE: Record<Report["stage"], { label: string; style: React.CSSProperties
 
 /** A report's button: the PDF if one is uploaded, else its link, else the
  *  research contact form (with an email fallback if scripts are off). */
+/** Maps a research button's email subject to the matching "I'd like to…" option. */
+function topicFor(subject: string): string | undefined {
+  const s = subject.toLowerCase();
+  if (/survey|add your numbers/.test(s)) return "Take the practitioner survey";
+  if (/nominate/.test(s)) return "Nominate a company for an interview";
+  if (/share|data/.test(s)) return "Share anonymised design data";
+  if (/co-author|peer/.test(s)) return "Co-author or peer-review a paper";
+  if (/fund|support/.test(s)) return "Support / fund the research";
+  if (s) return "Be notified when a report publishes";
+  return undefined;
+}
+
 function ReportAction({ report, onForm, className, style, children }: {
   report: Report;
   onForm: (e?: { preventDefault?: () => void }) => void;
@@ -52,6 +65,7 @@ export function ResearchPage({ articles, spotlights: allSpotlights, reports }: R
   const [formOpen, setFormOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
+  const lead = useLeadForm("research");
 
   // resource filter pills: set data-filter on the wrapper, restyle pills,
   // scroll the grid into view (ported from the prototype)
@@ -76,8 +90,13 @@ export function ResearchPage({ articles, spotlights: allSpotlights, reports }: R
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  const openForm = (e?: { preventDefault?: () => void }) => {
+  const openForm = (e?: { preventDefault?: () => void; currentTarget?: EventTarget | null }) => {
     e?.preventDefault?.();
+    // Pre-pick "I'd like to…" from the button's email subject (its no-JS fallback).
+    const href = (e?.currentTarget as HTMLAnchorElement | null | undefined)?.getAttribute?.("href") ?? "";
+    const topic = topicFor(decodeURIComponent(href.split("subject=")[1] ?? ""));
+    if (topic) setForm((f) => ({ ...f, topic }));
+    lead.reset();
     setFormOpen(true);
     setSent(false);
   };
@@ -91,7 +110,12 @@ export function ResearchPage({ articles, spotlights: allSpotlights, reports }: R
   const setEmail = setField("email");
   const setTopic = setField("topic");
   const setMessage = setField("message");
-  const submitForm = () => setSent(true);
+  const submitForm = async () => {
+    const ok = await lead.submit({
+      dl_research_interest: form.topic, fullname: form.name, email: form.email, message: form.message,
+    });
+    if (ok) { setSent(true); setForm(EMPTY_FORM); }
+  };
   const notSent = !sent;
 
   return (
@@ -431,7 +455,11 @@ export function ResearchPage({ articles, spotlights: allSpotlights, reports }: R
               <p style={{font:"400 16px/1.65 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.66)",margin:"0 0 26px",maxWidth:"460px"}}>
                 Published annually, the report brings the evidence together into one view of design leadership across African business: workforce, careers, leadership structures, organisational practice and commercial performance.
               </p>
-              <a className="dl-link" onClick={openForm} href="mailto:research@designleverinc.com?subject=African%20Design%20Leadership%20Report" style={{font:"400 12px 'Spline Sans Mono',monospace",color:"#44063B",textDecoration:"none",letterSpacing:".03em",borderBottom:"1px solid rgba(68,6,59,.4)",paddingBottom:"4px"}}>Read the latest report <ArrowIcon direction="right" /></a>
+              {flagship && (flagship.fileUrl || flagship.link) ? (
+                <ReportAction report={flagship} onForm={openForm} className="dl-link" style={{font:"400 12px 'Spline Sans Mono',monospace",color:"#44063B",textDecoration:"none",letterSpacing:".03em",borderBottom:"1px solid rgba(68,6,59,.4)",paddingBottom:"4px"}}>Read the latest report <ArrowIcon direction="right" /></ReportAction>
+              ) : (
+                <a className="dl-link" onClick={openForm} href="mailto:research@designleverinc.com?subject=Notify:%20African%20Design%20Leadership%20Report" style={{font:"400 12px 'Spline Sans Mono',monospace",color:"#44063B",textDecoration:"none",letterSpacing:".03em",borderBottom:"1px solid rgba(68,6,59,.4)",paddingBottom:"4px"}}>Get it when it&apos;s published <ArrowIcon direction="right" /></a>
+              )}
             </div>
             <div style={{border:"1px solid rgba(68,6,59,.2)",padding:"44px 40px"}}>
               <div style={{font:"400 11px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.55)",letterSpacing:".06em",textTransform:"uppercase",marginBottom:"24px"}}>Published with</div>
@@ -566,6 +594,7 @@ export function ResearchPage({ articles, spotlights: allSpotlights, reports }: R
                   </label>
                   <textarea className="dl-field" value={form.message} onChange={setMessage} placeholder="Context, a company to nominate, a dataset you can share…"></textarea>
                 </div>
+                {lead.extras}
                 <div className="dl-btn dl-seg hov-plum" onClick={submitForm} style={{marginTop:"30px",textAlign:"center",font:"400 12px 'Spline Sans Mono',monospace",color:"#FDFBF0",background:"#44063B",padding:"17px",letterSpacing:".05em",textTransform:"uppercase"}}>Send my contribution <ArrowIcon direction="right" /></div>
                 <p style={{font:"400 16px/1.5 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.45)",textAlign:"center",margin:"16px 0 0"}}>Open access · Creative Commons · your data is never sold</p>
               </div>

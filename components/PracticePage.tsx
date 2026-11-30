@@ -6,6 +6,8 @@ import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { TestimonialCarousel } from "@/components/TestimonialCarousel";
+import { useLeadForm } from "@/components/LeadForm";
+import { TEAM_SIZES } from "@/lib/leads";
 
 const TESTIMONIALS = [
   {
@@ -66,7 +68,7 @@ const TESTIMONIALS = [
   },
 ] as const;
 
-const SIZES = ["1", "2–5", "6–15", "16+"];
+const SIZES = TEAM_SIZES;
 
 function fmtNaira(n: number) {
   if (n >= 1e9) return "₦" + (n / 1e9).toFixed(2) + "B";
@@ -95,9 +97,11 @@ export default function PracticePage() {
   const [formOpen, setFormOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
+  const lead = useLeadForm("practice");
 
   const openForm = (e?: { preventDefault?: () => void }) => {
     e?.preventDefault?.();
+    lead.reset();
     setFormOpen(true);
     setSent(false);
   };
@@ -112,7 +116,13 @@ export default function PracticePage() {
   const setCompany = setField("company");
   const setRole = setField("role");
   const setChallenge = setField("challenge");
-  const submitForm = () => setSent(true);
+  const submitForm = async () => {
+    const ok = await lead.submit({
+      fullname: form.name, email: form.email, company: form.company, dl_practice_role: form.role,
+      dl_design_team_size: form.size, dl_design_challenge: form.challenge,
+    });
+    if (ok) { setSent(true); setForm(EMPTY_FORM); }
+  };
   const notSent = !sent;
   const num = (set: (n: number) => void) => (e: React.ChangeEvent<HTMLInputElement>) => set(+e.target.value);
   const cDes = num(setDes);
@@ -160,7 +170,7 @@ export default function PracticePage() {
             </div>
             <div style={{display:"flex",alignItems:"center",gap:"28px"}}>
               <a className="dl-btn hov-orange" href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:"10px",font:"400 12px 'Spline Sans Mono',monospace",color:"#FDFBF0",background:"#44063B",padding:"17px 28px",textDecoration:"none",letterSpacing:".04em",textTransform:"uppercase"}}>BOOK A CALL</a>
-              <a className="dl-link" href="#pricing" style={{font:"400 12px 'Spline Sans Mono',monospace",color:"#44063B",textDecoration:"none",letterSpacing:".03em",borderBottom:"1px solid #44063B",paddingBottom:"4px"}}>take a health assessment</a>
+              <a className="dl-link" href="#pricing" onClick={openForm} style={{font:"400 12px 'Spline Sans Mono',monospace",color:"#44063B",textDecoration:"none",letterSpacing:".03em",borderBottom:"1px solid #44063B",paddingBottom:"4px"}}>take a health assessment</a>
             </div>
           </div>
         </div>
@@ -578,6 +588,7 @@ export default function PracticePage() {
                   <label className="dl-lbl">What's the biggest design challenge right now?</label>
                   <textarea className="dl-field" value={form.challenge} onChange={setChallenge} placeholder="A sentence or two is plenty."></textarea>
                 </div>
+                {lead.extras}
                 <div className="dl-btn dl-seg hov-orange" onClick={submitForm} style={{marginTop:"30px",textAlign:"center",font:"400 12px 'Spline Sans Mono',monospace",color:"#FDFBF0",background:"#44063B",padding:"17px",letterSpacing:".05em",textTransform:"uppercase"}}>Request my assessment <ArrowIcon direction="right" /></div>
                 <p style={{font:"400 16px/1.5 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.45)",textAlign:"center",margin:"16px 0 0"}}>Takes 30 minutes · remote · no cost</p>
               </div>
