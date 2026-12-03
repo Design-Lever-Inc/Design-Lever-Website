@@ -75,7 +75,7 @@ export default function PageAcademyExecutive() {
               </div>
               <div style={{display:"flex",justifyContent:"space-between",padding:"20px 26px",borderBottom:"1px solid rgba(68,6,59,.14)",font:"400 12px 'Spline Sans Mono',monospace",color:"#44063B"}}>
                 <span style={{color:"rgba(68,6,59,.55)"}}>Entry</span>
-                <span>8+ yrs · 2+ yrs design mgt</span>
+                <span>8+ years in design · 2+ years leading teams</span>
               </div>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"24px 26px",backgroundColor:"#FF7D44"}}>
                 <span style={{font:"400 12px 'Spline Sans Mono',monospace",color:"#44063B"}}>Tuition</span>
