@@ -104,7 +104,7 @@ export default function CorporateHomePage() {
               <span className="dl-corp-eyebrow">Make Design count</span>
               <h1 id="corporate-hero-title">Africa&apos;s first design leadership infrastructure.</h1>
               <p>
-                We are championing and building the structural and leadership systems required to make design drive revenue and operational value in African businesses.
+                We help African businesses turn design into measurable business value through leadership, systems and evidence.
               </p>
               <div className="dl-corp-actions">
                 <a className="dl-corp-button dl-corp-button--orange" href="#system">Explore Design Lever</a>
