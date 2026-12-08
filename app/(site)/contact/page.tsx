@@ -58,7 +58,7 @@ export default function PageContact() {
               <span style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".14em",textTransform:"uppercase"}}>Write to us</span>
               <h2 style={{font:"400 46px/1.1 'Faculty Glyphic',serif",color:"#FDFBF0",margin:"24px 0 22px",letterSpacing:"-.01em",maxWidth:"340px"}}>Everything else lands here.</h2>
               <div style={{font:"400 12px 'Spline Sans Mono',monospace",color:"rgba(253,251,240,.55)",letterSpacing:".04em",textTransform:"uppercase",marginTop:"auto"}}>
-                hello@designleverinc.com
+                Email: <a href="mailto:hello@designleverinc.com" style={{color:"inherit",textDecoration:"underline",textUnderlineOffset:"3px"}}>hello@designleverinc.com</a>
                 <br />
                 <br />
                 Lagos · remote across Africa
