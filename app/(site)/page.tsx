@@ -126,12 +126,12 @@ export default function CorporateHomePage() {
               <span className="dl-corp-eyebrow">Why we exist</span>
               <h2 id="corporate-problem-title">Africa has design talent. The leadership infrastructure has not kept pace.</h2>
             </div>
-            <div className="dl-corp-problem__points">
-              <p>Companies struggle to find experienced design leadership.</p>
-              <p>Experienced designers have limited pathways into management and executive roles.</p>
-              <p>Knowledge about how to build and operate design functions remains fragmented.</p>
-              <p>The economic contribution of African design remains poorly documented.</p>
-            </div>
+            <ol className="dl-corp-problem__points">
+              <li>Companies struggle to find experienced design leadership.</li>
+              <li>Experienced designers have limited pathways into management and executive roles.</li>
+              <li>Knowledge about how to build and operate design functions remains fragmented.</li>
+              <li>The economic contribution of African design remains poorly documented.</li>
+            </ol>
           </section>
 
           <section id="system" className="dl-corp-flywheel" aria-labelledby="corporate-system-title">
