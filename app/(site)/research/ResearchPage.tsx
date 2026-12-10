@@ -338,7 +338,7 @@ export function ResearchPage({ articles, spotlights: allSpotlights, reports }: R
                 {spotlights.map((s, i) => (
                   <div key={s._id} className="dl-spotimg" data-i={i + 1}>
                     {s.heroImage && <img src={imageUrl(s.heroImage).width(1200).url()} alt="" style={{width:"100%",height:"100%",display:"block",objectFit:"cover"}} />}
-                    <div style={{position:"absolute",left:"0",bottom:"0",background:"#FDFBF0",padding:"12px 18px",font:"400 11px 'Spline Sans Mono',monospace",color:"#44063B",letterSpacing:".08em",textTransform:"uppercase"}}>{s.title}</div>
+                    <Link href={postPath("spotlight", s.slug)} style={{position:"absolute",left:"0",bottom:"0",background:"#FDFBF0",padding:"12px 18px",font:"400 11px 'Spline Sans Mono',monospace",color:"#44063B",letterSpacing:".08em",textTransform:"uppercase",textDecoration:"none"}}>{s.title}</Link>
                   </div>
                 ))}
               </div>
