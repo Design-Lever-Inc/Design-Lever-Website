@@ -157,49 +157,49 @@ export default function PageDiagnostic() {
                     <span style={{font:"400 12px 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.82)"}}>Designers on the team</span>
                     <span style={{font:"400 24px 'Faculty Glyphic',serif",color:"#FDFBF0"}}>{v.des}</span>
                   </div>
-                  <input className="dl-slider" type="range" min="1" max="30" value={v.des} onChange={setDes} />
+                  <input className="dl-slider" aria-label="Designers on the team" type="range" min="1" max="30" value={v.des} onChange={setDes} />
                 </div>
                 <div>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:"16px"}}>
                     <span style={{font:"400 12px 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.82)"}}>Avg designer salary / month</span>
                     <span style={{font:"400 24px 'Faculty Glyphic',serif",color:"#FDFBF0"}}>{v.salFmt}</span>
                   </div>
-                  <input className="dl-slider" type="range" min="300000" max="4000000" step="100000" value={v.sal} onChange={setSal} />
+                  <input className="dl-slider" aria-label="Average designer salary per month" type="range" min="300000" max="4000000" step="100000" value={v.sal} onChange={setSal} />
                 </div>
                 <div>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:"16px"}}>
                     <span style={{font:"400 12px 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.82)"}}>Engineers affected by design inconsistency</span>
                     <span style={{font:"400 24px 'Faculty Glyphic',serif",color:"#FDFBF0"}}>{v.eng}</span>
                   </div>
-                  <input className="dl-slider" type="range" min="0" max="80" value={v.eng} onChange={setEng} />
+                  <input className="dl-slider" aria-label="Engineers affected by design inconsistency" type="range" min="0" max="80" value={v.eng} onChange={setEng} />
                 </div>
                 <div>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:"16px"}}>
                     <span style={{font:"400 12px 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.82)"}}>Avg engineer salary / month</span>
                     <span style={{font:"400 24px 'Faculty Glyphic',serif",color:"#FDFBF0"}}>{v.engSalFmt}</span>
                   </div>
-                  <input className="dl-slider" type="range" min="400000" max="6000000" step="100000" value={v.engSal} onChange={setEngSal} />
+                  <input className="dl-slider" aria-label="Average engineer salary per month" type="range" min="400000" max="6000000" step="100000" value={v.engSal} onChange={setEngSal} />
                 </div>
                 <div>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:"16px"}}>
                     <span style={{font:"400 12px 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.82)"}}>Sprint capacity lost to rework</span>
                     <span style={{font:"400 24px 'Faculty Glyphic',serif",color:"#FDFBF0"}}>{v.rew}%</span>
                   </div>
-                  <input className="dl-slider" type="range" min="0" max="40" value={v.rew} onChange={setRew} />
+                  <input className="dl-slider" aria-label="Sprint capacity lost to rework, percent" type="range" min="0" max="40" value={v.rew} onChange={setRew} />
                 </div>
                 <div>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:"16px"}}>
                     <span style={{font:"400 12px 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.82)"}}>Senior designer exits / year</span>
                     <span style={{font:"400 24px 'Faculty Glyphic',serif",color:"#FDFBF0"}}>{v.att}</span>
                   </div>
-                  <input className="dl-slider" type="range" min="0" max="8" value={v.att} onChange={setAtt} />
+                  <input className="dl-slider" aria-label="Senior designer exits per year" type="range" min="0" max="8" value={v.att} onChange={setAtt} />
                 </div>
                 <div>
                   <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:"16px"}}>
                     <span style={{font:"400 12px 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.82)"}}>Months of salary to replace a senior</span>
                     <span style={{font:"400 24px 'Faculty Glyphic',serif",color:"#FDFBF0"}}>{v.rep}</span>
                   </div>
-                  <input className="dl-slider" type="range" min="6" max="9" step="0.5" value={v.rep} onChange={setRep} />
+                  <input className="dl-slider" aria-label="Months of salary to replace a senior designer" type="range" min="6" max="9" step="0.5" value={v.rep} onChange={setRep} />
                 </div>
               </div>
             </div>
