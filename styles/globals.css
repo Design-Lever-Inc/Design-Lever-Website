@@ -1231,14 +1231,33 @@ a > .dl-arrow-icon--left:first-child,
   text-wrap: balance;
 }
 .dl-corp-problem__points {
-  border-top: 1.5px solid #44063B;
-}
-.dl-corp-problem__points p {
   margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid #44063B;
+  counter-reset: home-problem;
+}
+.dl-corp-problem__points li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 20px;
   padding: 24px 0 26px;
   border-bottom: 1px solid rgba(68, 6, 59, 0.2);
   font: 400 18px/1.5 'Roboto Flex', sans-serif;
   color: rgba(68, 6, 59, 0.78);
+  counter-increment: home-problem;
+}
+.dl-corp-problem__points li::before {
+  content: counter(home-problem, decimal-leading-zero);
+  font: 400 13px/1.5 'Spline Sans Mono', monospace;
+  color: #44063B;
+}
+@media (max-width: 700px) {
+  .dl-corp-problem { gap: 32px; }
+  .dl-corp-problem__points li {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
+  }
 }
 
 .dl-corp-system {
