@@ -388,7 +388,7 @@ export function ResearchPage({ articles, spotlights: allSpotlights, reports }: R
             </div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"0",borderTop:"1px solid rgba(253,251,240,.2)",borderColor:"#FDFBF033"}}>
               <div style={{padding:"34px 26px 34px 0",borderRight:"1px solid rgba(253,251,240,.14)"}}>
-                <div style={{font:"400 60px/1 'Faculty Glyphic',serif",color:"#FDFBF0",letterSpacing:"-.02em"}}>₦366</div>
+                <div style={{font:"400 60px/1 'Faculty Glyphic',serif",color:"#FDFBF0",letterSpacing:"-.02em"}}>$239</div>
                 <div style={{font:"400 16px/1.5 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.66)",marginTop:"14px"}}>design spend per designer, per year, vs $6,015 in the UK</div>
               </div>
               <div style={{padding:"34px 26px",borderRight:"1px solid rgba(253,251,240,.14)"}}>
