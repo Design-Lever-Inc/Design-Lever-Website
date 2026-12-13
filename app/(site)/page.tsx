@@ -258,7 +258,6 @@ export default function CorporateHomePage() {
             <p>Work with Design Lever as a company, practitioner, educator, {SHOW_RESEARCH && "researcher, "}funder, or institutional partner.</p>
             <div className="dl-corp-actions dl-corp-actions--center">
               <Link className="dl-corp-button dl-corp-button--plum" href="/contact">Start a conversation</Link>
-              <Link className="dl-corp-text-link" href="/about">About Design Lever</Link>
             </div>
           </section>
         </main>
