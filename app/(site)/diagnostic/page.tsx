@@ -204,7 +204,7 @@ export default function PageDiagnostic() {
               </div>
             </div>
             {/* OUTPUT */}
-            <div style={{padding:"56px 52px",display:"flex",flexDirection:"column",backgroundColor:"#44063B"}}>
+            <div className="dl-diag-result" style={{padding:"56px 52px",display:"flex",flexDirection:"column",backgroundColor:"#44063B",position:"sticky",top:"110px",alignSelf:"start"}}>
               <div style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".14em",textTransform:"uppercase",marginBottom:"32px"}}>Estimated annual cost of design inefficiency</div>
               <div className="dl-diag-figure" style={{font:"400 96px/.86 'Faculty Glyphic',serif",fontVariantNumeric:"tabular-nums",color:"#FF7D44",letterSpacing:"-.03em"}}>{v.totalFmt}</div>
               <div style={{font:"400 15px 'Spline Sans Mono',monospace",color:"rgba(253,251,240,.7)",marginTop:"16px"}}>≈ {v.usdFmt} / year · {v.perDesFmt} per designer</div>

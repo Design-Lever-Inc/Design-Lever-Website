@@ -512,3 +512,10 @@
   }
   .dl-page-hero-texture--motif::before { display: none !important; }
 }
+
+/* Stacked calculator panels should scroll normally on smaller screens. */
+@media (max-width: 900px) {
+  .pg-diagnostic .dl-diag-result {
+    position: static !important;
+  }
+}
