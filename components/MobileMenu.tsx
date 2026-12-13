@@ -19,7 +19,7 @@ const ALL_GROUPS: [string, [string, string][]][] = [
     ],
   ],
   [
-    "Network",
+    "Talent",
     [
       ["/network", "The Network"],
       ["/the-lever", "The Lever · Community"],
