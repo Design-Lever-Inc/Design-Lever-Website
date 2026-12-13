@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { searchEntries, type SearchEntry } from "@/lib/search";
 import { ArrowIcon } from "./ArrowIcon";
+import { isHidden } from "@/lib/hidden-pages";
 
 const EXIT_DURATION = 280;
 
@@ -17,7 +18,7 @@ const QUICK_PATHS = [
   ["/network", "Network", "Connect talent and opportunity"],
   ["/research", "Research", "Evidence, reports and insight"],
   ["/diagnostic", "Diagnostic", "Find the cost of design inefficiency"],
-] as const;
+].filter(([href]) => !isHidden(href));
 
 /** Full-footer search takeover. The trigger stays lightweight; activating it
  *  mounts an accessible, keyboard-operable search layer over the footer. */

@@ -13,7 +13,9 @@ export interface SearchEntry {
   keywords: string[];
 }
 
-export const PAGE_INDEX: SearchEntry[] = [
+import { isHidden } from "./hidden-pages";
+
+const ALL_PAGES: SearchEntry[] = [
   // ---- Key pages ----
   {
     title: "Research",
@@ -128,6 +130,8 @@ export const PAGE_INDEX: SearchEntry[] = [
     keywords: ["terms", "legal", "conditions", "use", "policy"],
   },
 ];
+
+export const PAGE_INDEX = ALL_PAGES.filter((p) => !isHidden(p.href));
 
 /** Score an entry against the query tokens. Title hits weigh most, then
  *  keyword hits, then description. Returns 0 when nothing matches. */

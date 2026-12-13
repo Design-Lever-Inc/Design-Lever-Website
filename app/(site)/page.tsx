@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { organizationJsonLd } from "@/lib/seo";
+import { isHidden } from "@/lib/hidden-pages";
 
 export const metadata: Metadata = {
   title: { absolute: "Design Lever Inc. | Africa's first design leadership infrastructure" },
@@ -45,9 +46,13 @@ const BUSINESS_LINES = [
     proposition: "Build the evidence behind the African design economy.",
     description:
       "Research and intelligence for companies, practitioners, institutions, funders, and policymakers.",
-    cta: "Explore research",
+    cta: isHidden("/research") ? "Partner on research" : "Explore research",
   },
 ] as const;
+
+/** Where each line links while its own page is hidden (lib/hidden-pages.ts). */
+const STAND_IN: Record<string, string> = { network: "/talent-hub", research: "/contact" };
+const lineHref = (slug: string) => (isHidden(`/${slug}`) ? (STAND_IN[slug] ?? "/") : `/${slug}`);
 
 const AUDIENCES = [
   {
@@ -56,7 +61,7 @@ const AUDIENCES = [
     copy: "Access an embedded executive for a defined business outcome, or hire vetted fractional talent through the Network.",
     links: [
       ["/practice", "Explore Practice"],
-      ["/network", "Hire through Network"],
+      ["/talent-hub", "Hire through Network"],
     ],
   },
   {
@@ -65,7 +70,7 @@ const AUDIENCES = [
     copy: "Develop beyond the craft, join a senior practitioner network, and find meaningful leadership work.",
     links: [
       ["/academy", "Explore Academy"],
-      ["/network", "Explore Network"],
+      ["/talent-hub", "Explore Network"],
     ],
   },
   {
@@ -73,7 +78,6 @@ const AUDIENCES = [
     title: "Understand and strengthen the design economy.",
     copy: "Use the evidence, partner on research, and help document design's contribution across Africa.",
     links: [
-      ["/research", "Explore Research"],
       ["/contact", "Partner with us"],
     ],
   },
@@ -113,7 +117,7 @@ export default function CorporateHomePage() {
             </div>
             <nav className="dl-corp-hero__map" aria-label="Design Lever business lines">
               {BUSINESS_LINES.map((line) => (
-                <Link key={line.slug} href={`/${line.slug}`} className={`dl-corp-hero__line dl-corp-hero__line--${line.slug}`}>
+                <Link key={line.slug} href={lineHref(line.slug)} className={`dl-corp-hero__line dl-corp-hero__line--${line.slug}`}>
                   <span>{line.name}</span>
                   <ArrowIcon />
                 </Link>
@@ -165,7 +169,7 @@ export default function CorporateHomePage() {
                     </div>
                     <div className="dl-lcap">Learning &amp; certification</div>
                   </Link>
-                  <Link className="dl-line" href="/network" style={{"--c":"#DEDF4D","--ink":"#44063B"} as CSSProperties}>
+                  <Link className="dl-line" href={lineHref("network")} style={{"--c":"#DEDF4D","--ink":"#44063B"} as CSSProperties}>
                     <div className="dl-lname">Network</div>
                     <div className="dl-lwrite">
                       <div className="dl-lwrite-in">
@@ -176,7 +180,7 @@ export default function CorporateHomePage() {
                     </div>
                     <div className="dl-lcap">Platform &amp; community</div>
                   </Link>
-                  <Link className="dl-line" href="/research" style={{"--c":"#4F83FF","--ink":"#44063B"} as CSSProperties}>
+                  <Link className="dl-line" href={lineHref("research")} style={{"--c":"#4F83FF","--ink":"#44063B"} as CSSProperties}>
                     <div className="dl-lname">Research</div>
                     <div className="dl-lwrite">
                       <div className="dl-lwrite-in">

@@ -7,6 +7,7 @@ import { ArrowIcon } from "@/components/ArrowIcon";
 import { JsonLd } from "@/components/JsonLd";
 import { articleJsonLd, articleMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { isHidden } from "@/lib/hidden-pages";
 import { imageUrl } from "@/sanity/lib/image";
 import { postPath, type Post } from "@/sanity/lib/queries";
 
@@ -92,7 +93,9 @@ export function PostPage({ post }: { post: Post }) {
         <SiteNav active="research" />
         {/* ARTICLE HERO */}
         <div style={{padding:"110px 64px 0",maxWidth:"900px"}}>
-          <Link href="/research" style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".1em",textTransform:"uppercase",textDecoration:"none",display:"inline-block",marginBottom:"40px"}}><ArrowIcon direction="left" /> All resources</Link>
+          {!isHidden("/research") && (
+            <Link href="/research" style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".1em",textTransform:"uppercase",textDecoration:"none",display:"inline-block",marginBottom:"40px"}}><ArrowIcon direction="left" /> All resources</Link>
+          )}
           <h1 style={{font:"400 60px/1.06 'Faculty Glyphic',serif",color:"#44063B",letterSpacing:"-.02em",margin:"0 0 32px",textWrap:"balance"}}>{headline(post.title)}</h1>
           <div style={{display:"flex",gap:"28px",alignItems:"center",font:"400 12px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.6)",letterSpacing:".02em"}}>
             <span>{post.byline}</span>
@@ -132,10 +135,12 @@ export function PostPage({ post }: { post: Post }) {
           </aside>
         </div>
         {/* CONTRIBUTE STRIP */}
+        {!isHidden("/research") && (
         <div style={{padding:"64px",background:"#FFBCE8",margin:"40px 64px 0",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:"24px"}}>
           <div style={{font:"400 24px/1.15 'Faculty Glyphic',serif",color:"#44063B",maxWidth:"520px"}}>This essay draws on the open dataset. Add your numbers to it.</div>
           <Link href="/research#data" style={{font:"400 12px 'Spline Sans Mono',monospace",color:"#FF7D44",background:"#FDFBF0",padding:"16px 26px",textDecoration:"none",letterSpacing:".04em",textTransform:"uppercase"}}>Contribute to the research <ArrowIcon /></Link>
         </div>
+        )}
         {/* FOOTER */}
         <SiteFooter />
       </div>

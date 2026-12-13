@@ -103,7 +103,7 @@ export default function PageAcademyExecutive() {
               <div style={{padding:"24px 0",borderBottom:"1px solid rgba(253,251,240,.14)",font:"400 18px/1.5 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.72)"}}>Established leaders considering fractional or independent practice of their own.</div>
               <div style={{padding:"24px 0",font:"400 18px/1.5 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.72)"}}>
                 Practitioners who want to be placed on the
-                <Link className="dl-link" href="/network" style={{color:"#FDFBF0",textDecoration:"underline",textUnderlineOffset:"3px"}}>Network</Link>
+                <Link className="dl-link" href="/talent-hub" style={{color:"#FDFBF0",textDecoration:"underline",textUnderlineOffset:"3px"}}>Network</Link>
                 with their first fee waived.
               </div>
             </div>

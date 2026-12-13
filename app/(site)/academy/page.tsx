@@ -244,7 +244,7 @@ export default function PageAcademy() {
             Every student receives free membership to
             <Link className="dl-link" href="/the-lever" style={{color:"#44063B",textDecoration:"underline",textUnderlineOffset:"3px"}}>The Lever</Link>
             . Executive graduates are automatically listed on the
-            <Link className="dl-link" href="/network" style={{color:"#44063B",textDecoration:"underline",textUnderlineOffset:"3px"}}>Design Lever Network</Link>
+            <Link className="dl-link" href="/talent-hub" style={{color:"#44063B",textDecoration:"underline",textUnderlineOffset:"3px"}}>Design Lever Network</Link>
             , with their first placement fee waived.
           </p>
         </div>

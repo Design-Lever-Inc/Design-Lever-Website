@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MobileMenu } from "./MobileMenu";
+import { isHidden } from "@/lib/hidden-pages";
 
 const BOOK_CALL_URL = "https://www.conectr.me/s/design-intelligence-call-dh";
 
@@ -115,16 +116,18 @@ export function SiteNav({ active = "none" }: { active?: NavSection }) {
           <DropItem href="/academy/executive" label="Executive track" />
           <DropItem href="/faculty" label="Faculty" />
         </NavItem>
-        <NavItem href="/network" label="Network" isActive={active === "network"}>
+        <NavItem href={isHidden("/network") ? "/talent-hub" : "/network"} label="Network" isActive={active === "network"}>
           <DropItem href="/the-lever" label="The Lever · Community" />
           <DropItem href="/talent-hub" label="Talent Hub" />
         </NavItem>
-        <NavItem href="/research" label="Research" isActive={active === "research"}>
-          <DropItem href="/research#reports" label="Reports & white papers" />
-          <DropItem href="/research#articles" label="Articles" />
-          <DropItem href="/research#playbooks" label="Playbooks" />
-          <DropItem href="/research#data" label="Data & rates" />
-        </NavItem>
+        {!isHidden("/research") && (
+          <NavItem href="/research" label="Research" isActive={active === "research"}>
+            <DropItem href="/research#reports" label="Reports & white papers" />
+            <DropItem href="/research#articles" label="Articles" />
+            <DropItem href="/research#playbooks" label="Playbooks" />
+            <DropItem href="/research#data" label="Data & rates" />
+          </NavItem>
+        )}
         <NavItem href="/about" label="About" isActive={active === "about"} />
       </div>
       <MobileMenu />
