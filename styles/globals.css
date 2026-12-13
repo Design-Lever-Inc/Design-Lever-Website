@@ -645,6 +645,40 @@
 .dl-legal li::marker { color: #FF7D44; }
 .dl-legal a { color: #FF7D44; text-decoration: underline; text-underline-offset: 2px; }
 .dl-legal strong { color: #44063B; font-weight: 600; }
+.dl-legal h2 { scroll-margin-top: 110px; }
+.dl-legal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 48px;
+  align-items: start;
+}
+.dl-legal-toc {
+  position: sticky;
+  top: 120px;
+  display: grid;
+  gap: 2px;
+  border-left: 1px solid rgba(68, 6, 59, 0.2);
+  padding-left: 20px;
+}
+.dl-legal-toc__title {
+  margin-bottom: 12px;
+  font: 400 12px/1.35 'Spline Sans Mono', monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #B8430F;
+}
+.dl-legal-toc a {
+  padding: 6px 0;
+  font: 400 15px/1.35 'Roboto Flex', sans-serif;
+  color: rgba(68, 6, 59, .78);
+  text-decoration: none;
+}
+.dl-legal-toc a:hover,
+.dl-legal-toc a:focus-visible { color: #B8430F; }
+@media (max-width: 1024px) {
+  .dl-legal-body { display: block; }
+  .dl-legal-toc { display: none; }
+}
 .dl-legal hr { border: 0; border-top: 1px solid rgba(68, 6, 59, 0.16); margin: 40px 0; }
 
 /* Client logo marquee: sized 15% larger than the prototype's 60px baseline
