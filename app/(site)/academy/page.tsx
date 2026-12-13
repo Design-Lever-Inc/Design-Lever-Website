@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOW_NETWORK } from "@/lib/hidden-pages";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ImageSlot } from "@/components/ImageSlot";
@@ -240,13 +241,15 @@ export default function PageAcademy() {
               </div>
             </div>
           </div>
+          {SHOW_NETWORK && (
           <p style={{font:"400 16px/1.6 'Roboto Flex',sans-serif",letterSpacing:"-0.1px",color:"rgba(68,6,59,.6)",margin:"36px 0 0",maxWidth:"820px"}}>
             Every student receives free membership to
             <Link className="dl-link" href="/the-lever" style={{color:"#44063B",textDecoration:"underline",textUnderlineOffset:"3px"}}>The Lever</Link>
             . Executive graduates are automatically listed on the
-            <Link className="dl-link" href="/talent-hub" style={{color:"#44063B",textDecoration:"underline",textUnderlineOffset:"3px"}}>Design Lever Network</Link>
+            <Link className="dl-link" href="/network" style={{color:"#44063B",textDecoration:"underline",textUnderlineOffset:"3px"}}>Design Lever Network</Link>
             , with their first placement fee waived.
           </p>
+          )}
         </div>
         {/* FACULTY, face cards */}
         <div id="faculty" style={{padding:"118px 64px",borderTop:"1px solid rgba(68,6,59,.16)"}}>
@@ -298,7 +301,7 @@ export default function PageAcademy() {
               </svg>
               <div style={{font:"400 24px 'Faculty Glyphic',serif",color:"#FDFBF0",marginBottom:"12px"}}>Fractional opportunities</div>
               <p style={{font:"400 16px/1.5 'Roboto Flex',sans-serif",letterSpacing:"-0.1px",color:"rgba(253,251,240,.62)",margin:"0"}}>
-                Eligible Executive graduates can enter the Design Lever Network.
+                {SHOW_NETWORK ? "Eligible Executive graduates can enter the Design Lever Network." : "Executive graduates are prepared for fractional and independent practice."}
               </p>
             </div>
           </div>

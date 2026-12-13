@@ -116,10 +116,12 @@ export function SiteNav({ active = "none" }: { active?: NavSection }) {
           <DropItem href="/academy/executive" label="Executive track" />
           <DropItem href="/faculty" label="Faculty" />
         </NavItem>
-        <NavItem href={isHidden("/network") ? "/talent-hub" : "/network"} label="Network" isActive={active === "network"}>
-          <DropItem href="/the-lever" label="The Lever · Community" />
-          <DropItem href="/talent-hub" label="Talent Hub" />
-        </NavItem>
+        {!isHidden("/network") && (
+          <NavItem href="/network" label="Network" isActive={active === "network"}>
+            <DropItem href="/the-lever" label="The Lever · Community" />
+            <DropItem href="/talent-hub" label="Talent Hub" />
+          </NavItem>
+        )}
         {!isHidden("/research") && (
           <NavItem href="/research" label="Research" isActive={active === "research"}>
             <DropItem href="/research#reports" label="Reports & white papers" />

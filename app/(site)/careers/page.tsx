@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOW_NETWORK, SHOW_RESEARCH } from "@/lib/hidden-pages";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ImageSlot } from "@/components/ImageSlot";
@@ -38,18 +39,22 @@ export default function PageCareers() {
               <div style={{font:"400 12px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.6)",letterSpacing:".04em"}}>Lagos / remote</div>
               <Link className="dl-link" href="/contact" style={{font:"400 12px 'Spline Sans Mono',monospace",color:"#FF7D44",textDecoration:"none",letterSpacing:".06em",textTransform:"uppercase",justifySelf:"end"}}>Apply <ArrowIcon /></Link>
             </div>
+            {SHOW_RESEARCH && (
             <div style={{display:"grid",gridTemplateColumns:"1fr 200px 200px 130px",gap:"24px",alignItems:"center",padding:"30px 0",borderBottom:"1px solid rgba(68,6,59,.14)"}}>
               <div style={{font:"400 24px 'Faculty Glyphic',serif",color:"#44063B"}}>Research Lead</div>
               <div style={{font:"400 12px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.6)",letterSpacing:".04em"}}>Full-time</div>
               <div style={{font:"400 12px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.6)",letterSpacing:".04em"}}>Lagos</div>
               <Link className="dl-link" href="/contact" style={{font:"400 12px 'Spline Sans Mono',monospace",color:"#FF7D44",textDecoration:"none",letterSpacing:".06em",textTransform:"uppercase",justifySelf:"end"}}>Apply <ArrowIcon /></Link>
             </div>
+            )}
+            {SHOW_NETWORK && (
             <div style={{display:"grid",gridTemplateColumns:"1fr 200px 200px 130px",gap:"24px",alignItems:"center",padding:"30px 0",borderBottom:"1px solid rgba(68,6,59,.14)"}}>
               <div style={{font:"400 24px 'Faculty Glyphic',serif",color:"#44063B"}}>Community Lead, The Lever</div>
               <div style={{font:"400 12px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.6)",letterSpacing:".04em"}}>Full-time</div>
               <div style={{font:"400 12px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.6)",letterSpacing:".04em"}}>Remote</div>
               <Link className="dl-link" href="/contact" style={{font:"400 12px 'Spline Sans Mono',monospace",color:"#FF7D44",textDecoration:"none",letterSpacing:".06em",textTransform:"uppercase",justifySelf:"end"}}>Apply <ArrowIcon /></Link>
             </div>
+            )}
             <div style={{display:"grid",gridTemplateColumns:"1fr 200px 200px 130px",gap:"24px",alignItems:"center",padding:"30px 0",borderBottom:"1px solid rgba(68,6,59,.14)"}}>
               <div style={{font:"400 24px 'Faculty Glyphic',serif",color:"#44063B"}}>Academy Faculty</div>
               <div style={{font:"400 12px 'Spline Sans Mono',monospace",color:"rgba(68,6,59,.6)",letterSpacing:".04em"}}>Rolling</div>
