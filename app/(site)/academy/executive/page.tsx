@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOW_NETWORK } from "@/lib/hidden-pages";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ImageSlot } from "@/components/ImageSlot";
@@ -11,7 +12,9 @@ export const metadata: Metadata = { title: "Academy · Executive track", descrip
 
 const TESTIMONIALS = [
   {
-    quote: "By Week 2, I had scoped and priced my first fractional engagement. A quarter later, the Network placed me.",
+    quote: SHOW_NETWORK
+      ? "By Week 2, I had scoped and priced my first fractional engagement. A quarter later, the Network placed me."
+      : "By Week 2, I had scoped and priced my first fractional engagement.",
     initials: "CO",
     name: "Chinedu Okafor",
     designation: "Fractional Design Director",
@@ -20,7 +23,7 @@ const TESTIMONIALS = [
     href: "/resources/case-studies/pricing-the-first-engagement",
     metrics: [
       ["02", "Weeks to price engagement"],
-      ["01", "Quarter to placement"],
+      ...(SHOW_NETWORK ? [["01", "Quarter to placement"] as const] : []),
       ["04", "Client systems installed"],
     ],
   },
@@ -100,12 +103,14 @@ export default function PageAcademyExecutive() {
             </div>
             <div style={{borderTop:"1px solid rgba(253,251,240,.22)"}}>
               <div style={{padding:"24px 0",borderBottom:"1px solid rgba(253,251,240,.14)",font:"400 18px/1.5 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.72)"}}>Heads of design and design managers with 8+ years, ready for a CDO-level mandate.</div>
-              <div style={{padding:"24px 0",borderBottom:"1px solid rgba(253,251,240,.14)",font:"400 18px/1.5 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.72)"}}>Established leaders considering fractional or independent practice of their own.</div>
+              <div style={{padding:"24px 0",borderBottom:SHOW_NETWORK ? "1px solid rgba(253,251,240,.14)" : undefined,font:"400 18px/1.5 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.72)"}}>Established leaders considering fractional or independent practice of their own.</div>
+              {SHOW_NETWORK && (
               <div style={{padding:"24px 0",font:"400 18px/1.5 'Roboto Flex',sans-serif",color:"rgba(253,251,240,.72)"}}>
                 Practitioners who want to be placed on the
-                <Link className="dl-link" href="/talent-hub" style={{color:"#FDFBF0",textDecoration:"underline",textUnderlineOffset:"3px"}}>Network</Link>
+                <Link className="dl-link" href="/network" style={{color:"#FDFBF0",textDecoration:"underline",textUnderlineOffset:"3px"}}>Network</Link>
                 with their first fee waived.
               </div>
+              )}
             </div>
           </div>
         </div>
@@ -169,7 +174,7 @@ export default function PageAcademyExecutive() {
         {/* WHAT YOU LEAVE WITH */}
         <div style={{padding:"100px 64px",backgroundColor:"#14191D"}}>
           <span style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".14em",textTransform:"uppercase"}}>What you leave with</span>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"40px",marginTop:"44px"}}>
+          <div style={{display:"grid",gridTemplateColumns:SHOW_NETWORK ? "repeat(3,1fr)" : "repeat(2,1fr)",gap:"40px",marginTop:"44px"}}>
             <div>
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FF7D44" strokeWidth="1.4" style={{display:"block",marginBottom:"16px"}}>
                 <circle cx="12" cy="9" r="6"></circle>
@@ -178,6 +183,7 @@ export default function PageAcademyExecutive() {
               <div style={{font:"400 24px 'Faculty Glyphic',serif",color:"#FDFBF0",marginBottom:"10px"}}>Certified Design Leader</div>
               <p style={{font:"400 16px/1.5 'Roboto Flex',sans-serif",color:"#FDFBF0B8",margin:"0"}}>An earned credential backed by attendance, applied work and assessment.</p>
             </div>
+            {SHOW_NETWORK && (
             <div>
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FF7D44" strokeWidth="1.4" style={{display:"block",marginBottom:"16px"}}>
                 <circle cx="9" cy="8" r="3"></circle>
@@ -190,6 +196,7 @@ export default function PageAcademyExecutive() {
                 A route into Design Lever's vetted fractional leadership network.
               </p>
             </div>
+            )}
             <div>
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#FF7D44" strokeWidth="1.4" style={{display:"block",marginBottom:"16px"}}>
                 <path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"></path>
@@ -237,6 +244,7 @@ export default function PageAcademyExecutive() {
                   One cohort a year, delivered live over four weeks with a mix of intensive sessions and applied work between them, so you can continue in your current role while you study.
                 </p>
               </details>
+              {SHOW_NETWORK && (
               <details className="dl-faq" name="dlfaq">
                 <summary>
                   <span className="dl-q">Is the Network placement guaranteed?</span>
@@ -246,6 +254,7 @@ export default function PageAcademyExecutive() {
                   Graduates are automatically listed and their first placement fee is waived. Placement itself depends on a match with a company's requirement, the listing and vetting are what we guarantee.
                 </p>
               </details>
+              )}
               <details className="dl-faq" name="dlfaq">
                 <summary>
                   <span className="dl-q">Can I pay in naira, and are instalments available?</span>

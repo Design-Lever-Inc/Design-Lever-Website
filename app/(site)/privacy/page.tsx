@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOW_NETWORK, SHOW_RESEARCH } from "@/lib/hidden-pages";
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/LegalLayout";
 
@@ -28,7 +29,7 @@ export default function PagePrivacy() {
       <ul>
         <li>
           <strong>Information you give us.</strong> When you book a call, request a Design Team Health Assessment, take
-          the diagnostic, apply to the network, or contact us, we collect the details you submit, such as your name,
+          the diagnostic, {SHOW_NETWORK ? "apply to the network" : "apply to the Academy"}, or contact us, we collect the details you submit, such as your name,
           work email, company, role, team size, and anything you write in a message.
         </li>
         <li>
@@ -56,7 +57,7 @@ export default function PagePrivacy() {
         <li>To operate, secure, and improve the website.</li>
         <li>To send you information you have asked for, or that is necessary to a service you have requested.</li>
         <li>
-          If you tick the updates box on one of our forms, to send you occasional news about our research, events and
+          If you tick the updates box on one of our forms, to send you occasional news about our {SHOW_RESEARCH && "research, "}events and
           programmes. Every email has an unsubscribe link, and you can withdraw consent at any time.
         </li>
       </ul>

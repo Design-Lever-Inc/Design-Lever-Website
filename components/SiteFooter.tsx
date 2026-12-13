@@ -31,7 +31,7 @@ const ALL_GROUPS: ReadonlyArray<FooterGroup> = [
     ],
   },
   {
-    title: isHidden("/network") ? "Talent" : "Network",
+    title: "Network",
     links: [
       ["/talent-hub", "Fractional talent"],
       ["/the-lever", "Lever Community"],

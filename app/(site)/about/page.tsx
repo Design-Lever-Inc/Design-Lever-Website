@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOW_NETWORK, SHOW_RESEARCH } from "@/lib/hidden-pages";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ImageSlot } from "@/components/ImageSlot";
@@ -51,7 +52,9 @@ export default function PageAbout() {
               Africa has more than 1.35 million designers, but too few structured routes from senior practice into design leadership. <span style={{color:"rgba(253,251,240,.58)"}}>Companies build design teams without the leadership systems that make the investment perform, while experienced practitioners face a narrower path to executive responsibility.</span>
             </p>
             <p style={{font:"400 24px/1.35 'Faculty Glyphic',serif",color:"#FDFBF0",margin:"0",letterSpacing:"-.01em"}}>
-              Design Lever builds that missing layer in companies through leadership education, across a professional network, backed by open research. We make design count.
+              {SHOW_NETWORK && SHOW_RESEARCH
+                ? "Design Lever builds that missing layer in companies through leadership education, across a professional network, backed by open research. We make design count."
+                : "Design Lever builds that missing layer inside companies and through leadership education. We make design count."}
             </p>
           </div>
         </div>
@@ -61,27 +64,31 @@ export default function PageAbout() {
             <span style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".14em",textTransform:"uppercase"}}>How Design Lever works</span>
             <h2 style={{font:"400 60px/1.1 'Faculty Glyphic',serif",color:"#44063B",margin:"24px 0 0",letterSpacing:"-.01em"}}>One company, built around the same problem.</h2>
           </div>
-          <div className="dl-about-system-grid" style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",borderTop:"1.5px solid #44063B"}}>
+          <div className="dl-about-system-grid" style={{display:"grid",gridTemplateColumns:`repeat(${2 + Number(SHOW_NETWORK) + Number(SHOW_RESEARCH)},minmax(0,1fr))`,borderTop:"1.5px solid #44063B"}}>
             <div className="dl-about-system-card" style={{padding:"32px 26px 34px 0",borderRight:"1px solid rgba(68,6,59,.16)"}}>
               <div style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".08em",marginBottom:"22px"}}>01</div>
               <div style={{font:"400 24px/1.2 'Faculty Glyphic',serif",color:"#44063B",marginBottom:"12px"}}>Fractional Design Leadership</div>
               <p style={{font:"400 16px/1.5 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.66)",margin:"0"}}>Build executive design capability inside companies.</p>
             </div>
-            <div className="dl-about-system-card" style={{padding:"32px 26px 34px",borderRight:"1px solid rgba(68,6,59,.16)"}}>
+            <div className="dl-about-system-card" style={{padding:"32px 26px 34px",borderRight:SHOW_NETWORK || SHOW_RESEARCH ? "1px solid rgba(68,6,59,.16)" : undefined}}>
               <div style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".08em",marginBottom:"22px"}}>02</div>
               <div style={{font:"400 24px/1.2 'Faculty Glyphic',serif",color:"#44063B",marginBottom:"12px"}}>Academy</div>
               <p style={{font:"400 16px/1.5 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.66)",margin:"0"}}>Develop practitioners for design leadership.</p>
             </div>
+            {SHOW_NETWORK && (
             <div className="dl-about-system-card" style={{padding:"32px 26px 34px",borderRight:"1px solid rgba(68,6,59,.16)"}}>
               <div style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".08em",marginBottom:"22px"}}>03</div>
               <div style={{font:"400 24px/1.2 'Faculty Glyphic',serif",color:"#44063B",marginBottom:"12px"}}>Network</div>
               <p style={{font:"400 16px/1.5 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.66)",margin:"0"}}>Connect experienced design leaders to peers and fractional opportunities.</p>
             </div>
+            )}
+            {SHOW_RESEARCH && (
             <div className="dl-about-system-card" style={{padding:"32px 0 34px 26px"}}>
               <div style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".08em",marginBottom:"22px"}}>04</div>
               <div style={{font:"400 24px/1.2 'Faculty Glyphic',serif",color:"#44063B",marginBottom:"12px"}}>Research</div>
               <p style={{font:"400 16px/1.5 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.66)",margin:"0"}}>Document what the market, companies and practitioners teach us.</p>
             </div>
+            )}
           </div>
         </div>
         {/* PHILOSOPHY */}
@@ -133,7 +140,7 @@ export default function PageAbout() {
                 <p style={{font:"400 46px/1.16 'Faculty Glyphic',serif",color:"#44063B",letterSpacing:"-.01em",margin:"0 0 34px",maxWidth:"740px"}}>Dreamt in London, birthed in Lagos.</p>
                 <div className="dl-about-origin-copy" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:"28px",maxWidth:"820px"}}>
                   <p style={{font:"400 16px/1.6 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.7)",margin:"0"}}>The idea took shape while Bolutife Awakan was studying design leadership in London and reflecting on years spent building brands, teams and design functions across different markets. The pattern was consistent: strong designers were everywhere, but the structures that helped them become stronger leaders were not.</p>
-                  <p style={{font:"400 16px/1.6 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.7)",margin:"0"}}>Design Lever was built in Lagos to close that gap in practice. First through companies, then through leadership education, professional networks and the evidence produced along the way. What started as a question about better design careers became a company built around better design leadership.</p>
+                  <p style={{font:"400 16px/1.6 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.7)",margin:"0"}}>Design Lever was built in Lagos to close that gap in practice. First through companies, then through leadership education{SHOW_NETWORK && SHOW_RESEARCH ? ", professional networks and the evidence produced along the way" : ""}. What started as a question about better design careers became a company built around better design leadership.</p>
                 </div>
               </div>
             </div>
@@ -184,7 +191,9 @@ export default function PageAbout() {
                   <span className="dl-plus">+</span>
                 </summary>
                 <p className="dl-a">
-                  We build design leadership infrastructure across four lines: an embedded fractional CDO practice, an academy that certifies leaders, a network that places them, and open research that proves the case.
+                  {SHOW_NETWORK && SHOW_RESEARCH
+                    ? "We build design leadership infrastructure across four lines: an embedded fractional CDO practice, an academy that certifies leaders, a network that places them, and open research that proves the case."
+                    : "We build design leadership infrastructure across two lines: an embedded fractional CDO practice and an academy that certifies leaders."}
                 </p>
               </details>
               <details className="dl-faq" name="dlfaq">
@@ -218,7 +227,7 @@ export default function PageAbout() {
                   <span className="dl-plus">+</span>
                 </summary>
                 <p className="dl-a">
-                  Most companies begin with a free Design Team Health Assessment; practitioners start with the Academy or the Network. Every path opens from the diagnostic.
+                  Most companies begin with a free Design Team Health Assessment; practitioners start with the Academy{SHOW_NETWORK && " or the Network"}. Every path opens from the diagnostic.
                 </p>
               </details>
             </div>

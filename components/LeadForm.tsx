@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { track } from "@/components/Analytics";
 import { CONSENT_LABEL, type LeadFormKey, type LeadPayload } from "@/lib/leads";
+import { SHOW_RESEARCH } from "@/lib/hidden-pages";
 
 /** Sending for the website's lead forms: posts to /api/lead and reports back.
  *  `extras` renders the marketing-consent box, the hidden spam trap and any
@@ -86,7 +87,7 @@ export function useLeadForm(form: LeadFormKey, { dark = false }: { dark?: boolea
           onChange={(e) => setConsent(e.target.checked)}
           style={{ marginTop: "3px", accentColor: "#44063B", flex: "none" }}
         />
-        <span>{CONSENT_LABEL}</span>
+        <span>{SHOW_RESEARCH ? CONSENT_LABEL : CONSENT_LABEL.replace("research, ", "")}</span>
       </label>
       <p style={{ font: "400 12px/1.5 'Roboto Flex',sans-serif", color: ink, opacity: 0.8, margin: "10px 0 0" }}>
         We use your details to reply to you. See our <a href="/privacy" style={{ color: "inherit" }}>privacy policy</a>.

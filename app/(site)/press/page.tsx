@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOW_NETWORK, SHOW_RESEARCH } from "@/lib/hidden-pages";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ImageSlot } from "@/components/ImageSlot";
@@ -21,7 +22,7 @@ export default function PagePress() {
           </div>
           <h1 style={{font:"400 96px/1.0 'Faculty Glyphic',serif",color:"#44063B",letterSpacing:"-.02em",margin:"44px 0 40px",maxWidth:"1080px",textWrap:"balance"}}>Press room.</h1>
           <p style={{font:"400 20px/1.55 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.66)",maxWidth:"620px",margin:"0 0 40px"}}>
-            Design Lever builds design leadership infrastructure across African business through fractional leadership, education, professional networks and open research.
+            Design Lever builds design leadership infrastructure across African business through fractional leadership{SHOW_NETWORK && SHOW_RESEARCH ? ", education, professional networks and open research" : " and education"}.
           </p>
           <div style={{display:"flex",alignItems:"center",gap:"28px"}}>
             <Link className="dl-btn" href="/contact" style={{display:"inline-flex",alignItems:"center",gap:"10px",font:"400 12px 'Spline Sans Mono',monospace",color:"#FDFBF0",background:"#44063B",padding:"17px 28px",textDecoration:"none",letterSpacing:".04em",textTransform:"uppercase"}}>Download press kit <ArrowIcon /></Link>
@@ -44,7 +45,7 @@ export default function PagePress() {
               <CopyBoilerplate text="Design Lever is the design leadership infrastructure company: fractional at executive level, credentialed through a pathway, proven by open evidence." />
               <ImageSlot id="dl-press-founder" src="/images/press-founder.webp" fit="cover" style={{width:"100%",height:"320px",display:"block",margin:"32px 0",objectPosition:"center 20%"}} placeholder="Founder portrait" />
               <p style={{font:"400 16px/1.7 'Roboto Flex',sans-serif",color:"rgba(68,6,59,.7)",margin:"0",maxWidth:"720px"}}>
-                Design leadership is a structural bottleneck to 18% annual ICT growth. We install it, certify it, and publish the return as open research.
+                Design leadership is a structural bottleneck to 18% annual ICT growth. We install it{SHOW_RESEARCH ? ", certify it, and publish the return as open research" : " and certify it"}.
               </p>
             </div>
           </div>

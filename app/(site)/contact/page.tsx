@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SHOW_NETWORK } from "@/lib/hidden-pages";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ArrowIcon } from "@/components/ArrowIcon";
@@ -28,7 +29,7 @@ export default function PageContact() {
         </div>
         {/* ROUTES */}
         <div style={{padding:"0 64px 90px"}}>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"24px"}}>
+          <div style={{display:"grid",gridTemplateColumns:SHOW_NETWORK ? "repeat(4,1fr)" : "repeat(3,1fr)",gap:"24px"}}>
             <a className="dl-netcard" href="https://www.conectr.me/s/design-intelligence-call-dh" target="_blank" rel="noopener noreferrer" style={{display:"block",border:"1px solid rgba(68,6,59,.18)",padding:"30px 28px",textDecoration:"none",transition:"border-color .15s"}}>
               <div style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".08em",marginBottom:"10px"}}>COMPANIES</div>
               <div style={{font:"400 24px 'Faculty Glyphic',serif",color:"#44063B",marginBottom:"16px"}}>Book a call</div>
@@ -39,11 +40,13 @@ export default function PageContact() {
               <div style={{font:"400 24px 'Faculty Glyphic',serif",color:"#44063B",marginBottom:"16px"}}>Admissions &amp; cohorts</div>
               <span style={{display:"inline-flex",alignItems:"center",gap:"8px",font:"400 11px 'Spline Sans Mono',monospace",color:"#44063B",letterSpacing:".06em",textTransform:"uppercase",border:"1px solid rgba(68,6,59,.4)",padding:"9px 14px",whiteSpace:"nowrap"}}>Apply <ArrowIcon /></span>
             </Link>
+            {SHOW_NETWORK && (
             <Link className="dl-netcard" href="/talent-hub" style={{display:"block",border:"1px solid rgba(68,6,59,.18)",padding:"30px 28px",textDecoration:"none",transition:"border-color .15s"}}>
               <div style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".08em",marginBottom:"10px"}}>TALENT</div>
               <div style={{font:"400 24px 'Faculty Glyphic',serif",color:"#44063B",marginBottom:"16px"}}>Find a design leader</div>
               <span style={{display:"inline-flex",alignItems:"center",gap:"8px",font:"400 11px 'Spline Sans Mono',monospace",color:"#44063B",letterSpacing:".06em",textTransform:"uppercase",border:"1px solid rgba(68,6,59,.4)",padding:"9px 14px",whiteSpace:"nowrap"}}>Brief the Hub <ArrowIcon /></span>
             </Link>
+            )}
             <Link className="dl-netcard" href="/press" style={{display:"block",border:"1px solid rgba(68,6,59,.18)",padding:"30px 28px",textDecoration:"none",transition:"border-color .15s"}}>
               <div style={{font:"400 11px 'Spline Sans Mono',monospace",color:"#FF7D44",letterSpacing:".08em",marginBottom:"10px"}}>PRESS</div>
               <div style={{font:"400 24px 'Faculty Glyphic',serif",color:"#44063B",marginBottom:"16px"}}>Media enquiries</div>
