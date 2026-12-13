@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { useLeadForm } from "@/components/LeadForm";
 import { CONTACT_TOPICS } from "@/lib/leads";
@@ -14,6 +14,12 @@ const EMPTY = { name: "", email: "", topic: "", message: "" };
 export function ContactForm() {
   const [form, setForm] = useState(EMPTY);
   const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    const requestedTopic = new URLSearchParams(window.location.search).get("topic");
+    const topic = CONTACT_TOPICS.find((candidate) => candidate === requestedTopic);
+    if (topic) setForm((current) => ({ ...current, topic }));
+  }, []);
   const lead = useLeadForm("contact");
   const set = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
