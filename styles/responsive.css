@@ -512,3 +512,66 @@
   }
   .dl-page-hero-texture--motif::before { display: none !important; }
 }
+
+/* Academy track hero: keep application controls and tuition facts in the
+   normal reading order on narrow screens. */
+@media (max-width: 760px) {
+  :is(.pg-academy-foundation, .pg-academy-executive)
+    .dl-page-hero-texture > [style*="grid-template-columns"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 32px !important;
+    align-items: start !important;
+  }
+
+  :is(.pg-academy-foundation, .pg-academy-executive)
+    .dl-page-hero-texture > [style*="grid-template-columns"] > * {
+    min-width: 0;
+  }
+
+  :is(.pg-academy-foundation, .pg-academy-executive)
+    .dl-page-hero-texture .dl-btn {
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  :is(.pg-academy-foundation, .pg-academy-executive)
+    .dl-page-hero-texture .dl-btn {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  :is(.pg-academy-foundation, .pg-academy-executive)
+    .dl-page-hero-texture div[style*="gap:24px"],
+  :is(.pg-academy-foundation, .pg-academy-executive)
+    .dl-page-hero-texture div[style*="gap: 24px"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+  }
+
+  :is(.pg-academy-foundation, .pg-academy-executive)
+    .dl-page-hero-texture div[style*="justify-content:space-between"] {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* Keep both programme links inside their Academy overview cards. */
+  .pg-academy #tracks .dl-card div[style*="gap:22px"],
+  .pg-academy #tracks .dl-card div[style*="gap: 22px"] {
+    flex-wrap: wrap !important;
+    gap: 12px 22px !important;
+  }
+
+  /* The Diagnostic booking button must fit the available content width. */
+  .pg-diagnostic #book .dl-btn {
+    box-sizing: border-box;
+    max-width: 100%;
+    white-space: normal;
+    justify-content: center;
+    text-align: center;
+  }
+}

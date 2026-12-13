@@ -1748,10 +1748,10 @@ a > .dl-arrow-icon--left:first-child,
   }
   .dl-footer-directory__box,
   .dl-footer-directory__box[data-cell] {
-    height: 222px;
-    min-height: 222px;
+    height: auto;
+    min-height: 0;
     grid-column: 1;
-    padding: 28px 22px 30px;
+    padding: 24px 22px;
     border-right: 0;
     border-bottom: 1px solid rgba(253, 251, 240, 0.18);
   }
