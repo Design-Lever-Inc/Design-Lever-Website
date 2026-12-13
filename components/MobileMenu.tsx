@@ -2,10 +2,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { isHidden } from "@/lib/hidden-pages";
 
 const BOOK_CALL_URL = "https://www.conectr.me/s/design-intelligence-call-dh";
 
-const GROUPS: [string, [string, string][]][] = [
+const ALL_GROUPS: [string, [string, string][]][] = [
   ["Home", [["/", "Home"]]],
   ["Practice", [["/practice", "Practice"]]],
   [
@@ -43,6 +44,10 @@ const GROUPS: [string, [string, string][]][] = [
     ],
   ],
 ];
+
+const GROUPS = ALL_GROUPS.map(([title, links]) => [title, links.filter(([href]) => !isHidden(href))] as const).filter(
+  ([, links]) => links.length > 0,
+);
 
 /** Touch-friendly menu for small screens: the hover dropdowns of the desktop
  *  nav don't exist on touch, so under 900px the menu collapses behind a

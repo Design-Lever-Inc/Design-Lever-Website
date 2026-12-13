@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowIcon } from "./ArrowIcon";
 import { FooterSearch } from "./FooterSearch";
+import { isHidden } from "@/lib/hidden-pages";
 
 const BOOK_CALL_URL = "https://www.conectr.me/s/design-intelligence-call-dh";
 
@@ -11,12 +12,12 @@ type FooterGroup = {
   links: ReadonlyArray<FooterLink>;
 };
 
-const FOOTER_GROUPS: ReadonlyArray<FooterGroup> = [
+const ALL_GROUPS: ReadonlyArray<FooterGroup> = [
   {
     title: "For companies",
     links: [
       ["/practice", "Fractional Design Leadership"],
-      ["/network#companies", "Hire a Design Leader"],
+      ["/talent-hub", "Hire a Design Leader"],
       ["/diagnostic", "Design Health Diagnostic"],
     ],
   },
@@ -58,6 +59,10 @@ const FOOTER_GROUPS: ReadonlyArray<FooterGroup> = [
     ],
   },
 ];
+
+const FOOTER_GROUPS = ALL_GROUPS.map((g) => ({ ...g, links: g.links.filter(([href]) => !isHidden(href)) })).filter(
+  (g) => g.links.length > 0,
+);
 
 function FootGroup({ title, links, cell }: FooterGroup & { cell: number }) {
   return (
@@ -101,7 +106,9 @@ export function SiteFooter() {
             {FOOTER_GROUPS.map((group, index) => (
               <FootGroup key={group.title} title={group.title} links={group.links} cell={index + 1} />
             ))}
-            <div className="dl-footer-directory__box dl-footer-directory__box--empty" data-cell={6} aria-hidden="true" />
+            {Array.from({ length: 6 - FOOTER_GROUPS.length }, (_, i) => (
+              <div key={i} className="dl-footer-directory__box dl-footer-directory__box--empty" data-cell={FOOTER_GROUPS.length + i + 1} aria-hidden="true" />
+            ))}
           </nav>
         </div>
       </div>

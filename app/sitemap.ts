@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import { CONTENT_TAG, publishedClient } from "@/sanity/lib/fetch";
 import { SITEMAP_QUERY, postPath, type PostType } from "@/sanity/lib/queries";
 import { sanityConfigured } from "@/sanity/env";
+import { isHidden } from "@/lib/hidden-pages";
 
 export const revalidate = 3600;
 
@@ -23,7 +24,7 @@ function routes(dir: string, base = ""): string[] {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = routes(path.join(process.cwd(), "app")).map((route) => ({
+  const pages = routes(path.join(process.cwd(), "app")).filter((route) => !isHidden(route)).map((route) => ({
     url: `${SITE_URL}${route === "/" ? "" : route}`,
   }));
   const content = sanityConfigured
